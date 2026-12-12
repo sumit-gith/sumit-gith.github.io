@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sumit Singh — Software Engineer, GenAI & Backend Systems</title>
-<meta name="description" content="Sumit Singh — Software Engineer specializing in GenAI, RAG pipelines, and backend systems. 2.5+ years building production LLM applications with Python, LangChain, and FastAPI.">
+<meta name="description" content="Sumit Singh — Software Engineer specializing in GenAI, RAG pipelines, and backend systems. 3+ years building production LLM applications with Python, LangChain, and FastAPI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -58,6 +58,13 @@
     border-radius:4px;
   }
 
+  ::selection{ background:var(--mustard); color:var(--ink); }
+
+  ::-webkit-scrollbar{ width:11px; }
+  ::-webkit-scrollbar-track{ background:var(--cream); }
+  ::-webkit-scrollbar-thumb{ background:var(--mustard); border-radius:10px; border:2px solid var(--cream); }
+  ::-webkit-scrollbar-thumb:hover{ background:var(--coral); }
+
   .skip-link{
     position:absolute;
     left:-999px;
@@ -74,6 +81,16 @@
     max-width:var(--maxw);
     margin:0 auto;
     padding:0 32px;
+  }
+
+  /* ===== SCROLL PROGRESS ===== */
+  .scroll-progress{
+    position:fixed;
+    top:0; left:0;
+    height:3px;
+    width:0%;
+    background:linear-gradient(90deg,var(--coral),var(--mustard),var(--sage));
+    z-index:300;
   }
 
   /* ===== NAV ===== */
@@ -106,60 +123,143 @@
     background:linear-gradient(135deg,var(--coral),var(--mustard));
     display:inline-block;
   }
-  nav.links{ display:flex; gap:28px; }
+  nav.links{ display:flex; gap:26px; }
   nav.links a{
     font-size:0.92rem;
     font-weight:500;
     color:var(--ink-muted);
     position:relative;
-    padding:4px 0;
+    padding:4px 0 4px 14px;
     transition:color .2s ease;
+  }
+  nav.links a::before{
+    content:'';
+    position:absolute;
+    left:0; top:50%;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--coral);
+    transform:translateY(-50%) scale(0);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1);
   }
   nav.links a::after{
     content:'';
     position:absolute;
-    left:0; bottom:-2px;
+    left:14px; bottom:-2px;
     width:0; height:2px;
     background:linear-gradient(90deg,var(--coral),var(--mustard),var(--sage));
     transition:width .25s ease;
   }
   nav.links a:hover{ color:var(--ink); }
-  nav.links a:hover::after{ width:100%; }
+  nav.links a:hover::after{ width:calc(100% - 14px); }
+  nav.links a.active{ color:var(--ink); font-weight:600; }
+  nav.links a.active::before{ transform:translateY(-50%) scale(1); }
+  nav.links a.active::after{ width:calc(100% - 14px); }
 
   .nav-cta{
     display:flex; align-items:center; gap:14px;
   }
+
+  /* ===== BUTTONS — layered paper system ===== */
   .btn{
     display:inline-flex;
     align-items:center;
     gap:8px;
-    padding:10px 20px;
+    padding:10px 22px;
     border-radius:100px;
     font-weight:600;
     font-size:0.9rem;
-    border:1px solid transparent;
     cursor:pointer;
-    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    will-change:transform;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
   }
   .btn-primary{
-    background:linear-gradient(135deg,var(--coral),var(--mustard));
-    color:#fff;
-    box-shadow:0 8px 22px -8px rgba(228,105,63,0.55);
-  }
-  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 28px -8px rgba(228,105,63,0.7); }
-  .btn-ghost{
-    background:transparent;
-    border-color:rgba(43,36,24,0.18);
+    background:var(--mustard);
     color:var(--ink);
+    border:2px solid var(--ink);
+    box-shadow:4px 4px 0 var(--ink);
   }
-  .btn-ghost:hover{ border-color:var(--coral); color:var(--coral); }
+  .btn-primary:hover{ transform:translate(-3px,-3px); box-shadow:7px 7px 0 var(--coral); background:#EAB753; }
+  .btn-primary:active{ transform:translate(1px,1px); box-shadow:2px 2px 0 var(--coral); }
+  .btn-ghost{
+    background:var(--paper);
+    border:2px solid rgba(43,36,24,0.55);
+    color:var(--ink);
+    box-shadow:4px 4px 0 rgba(43,36,24,0.22);
+  }
+  .btn-ghost:hover{ transform:translate(-3px,-3px); box-shadow:7px 7px 0 var(--sage); border-color:var(--sage); color:var(--sage); }
+  .btn-ghost:active{ transform:translate(1px,1px); box-shadow:2px 2px 0 var(--sage); }
 
+  /* ===== HIRE ME — live status CTA ===== */
+  .btn-hire{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(120deg,var(--coral),var(--mustard));
+    color:#fff;
+    border:2px solid var(--ink);
+    box-shadow:4px 4px 0 var(--ink);
+    padding-left:16px;
+  }
+  .btn-hire:hover{ transform:translate(-3px,-3px); box-shadow:7px 7px 0 var(--ink); background:linear-gradient(120deg,#EE7A50,#EDBB55); }
+  .btn-hire:active{ transform:translate(1px,1px); box-shadow:2px 2px 0 var(--ink); }
+  .btn-hire .live-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:#fff; flex-shrink:0;
+    animation:pulseDot 1.8s ease-out infinite;
+  }
+  @keyframes pulseDot{
+    0%{ box-shadow:0 0 0 0 rgba(255,255,255,0.6); }
+    70%{ box-shadow:0 0 0 8px rgba(255,255,255,0); }
+    100%{ box-shadow:0 0 0 0 rgba(255,255,255,0); }
+  }
+  .btn-hire .arrow{ display:inline-block; transition:transform .25s cubic-bezier(.34,1.56,.64,1); }
+  .btn-hire:hover .arrow{ transform:translateX(4px); }
+  .btn-hire::after{
+    content:'';
+    position:absolute;
+    top:0; left:-60%;
+    width:35%; height:100%;
+    background:linear-gradient(115deg, transparent, rgba(255,255,255,0.65), transparent);
+    transform:skewX(-20deg);
+    transition:left .65s ease;
+    pointer-events:none;
+  }
+  .btn-hire:hover::after{ left:130%; }
+  @media (prefers-reduced-motion: reduce){
+    .btn-hire .live-dot{ animation:none; }
+  }
+
+  /* ===== MENU TOGGLE — morphing hamburger ===== */
   .menu-toggle{
     display:none;
-    background:none; border:none; cursor:pointer;
-    flex-direction:column; gap:5px; padding:8px;
+    align-items:center;
+    justify-content:center;
+    width:42px; height:42px;
+    background:var(--paper);
+    border:2px solid rgba(43,36,24,0.18);
+    border-radius:10px;
+    box-shadow:3px 3px 0 rgba(43,36,24,0.12);
+    cursor:pointer;
+    flex-direction:column;
+    gap:5px;
+    padding:8px;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, border-color .18s ease, background .2s ease;
   }
-  .menu-toggle span{ width:22px; height:2px; background:var(--ink); border-radius:2px; }
+  .menu-toggle:hover{ transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--coral); border-color:var(--coral); }
+  .menu-toggle:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 var(--coral); }
+  .menu-toggle span{
+    width:20px; height:2px; border-radius:2px;
+    background:var(--ink);
+    transition:transform .32s cubic-bezier(.34,1.56,.64,1), opacity .2s ease, background .25s ease, width .25s ease;
+  }
+  .menu-toggle:hover:not(.open) span:nth-child(1){ transform:translateY(-3px); background:var(--coral); }
+  .menu-toggle:hover:not(.open) span:nth-child(2){ background:var(--mustard); width:16px; }
+  .menu-toggle:hover:not(.open) span:nth-child(3){ transform:translateY(3px); background:var(--sage); }
+  .menu-toggle.open{ background:var(--ink); border-color:var(--ink); box-shadow:3px 3px 0 var(--coral); }
+  .menu-toggle.open span{ background:#fff; width:20px; }
+  .menu-toggle.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2){ opacity:0; transform:scaleX(0); }
+  .menu-toggle.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
 
   /* ===== HERO ===== */
   .hero{
@@ -179,6 +279,20 @@
     height:100%;
     display:block;
   }
+  .cursor-glow{
+    position:absolute;
+    width:280px; height:280px;
+    left:0; top:0;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(226,166,59,0.32), rgba(228,105,63,0.14) 45%, transparent 72%);
+    filter:blur(4px);
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .4s ease;
+    z-index:1;
+    mix-blend-mode:multiply;
+  }
   .hero-inner{
     position:relative;
     z-index:2;
@@ -192,11 +306,12 @@
     gap:8px;
     padding:7px 14px;
     border-radius:100px;
-    background:rgba(255,253,246,0.7);
-    border:1px solid rgba(43,36,24,0.14);
+    background:rgba(255,253,246,0.75);
+    border:1.5px solid rgba(43,36,24,0.2);
+    box-shadow:3px 3px 0 rgba(43,36,24,0.12);
     font-family:'JetBrains Mono',monospace;
     font-size:0.78rem;
-    color:#5A7A5F;
+    color:#4E6E52;
     margin-bottom:28px;
   }
   .hero-badge::before{
@@ -232,6 +347,7 @@
     flex-wrap:wrap;
     gap:14px;
   }
+  .magnetic{ transition:transform .12s ease-out, box-shadow .18s ease, background .18s ease; }
 
   .hero-meta{
     margin-top:56px;
@@ -301,10 +417,10 @@
 
   .fact-card{
     background:var(--paper);
-    border:1px solid rgba(43,36,24,0.09);
+    border:2px solid rgba(43,36,24,0.14);
     border-radius:var(--radius);
     padding:28px;
-    box-shadow:0 14px 30px -20px rgba(43,36,24,0.25);
+    box-shadow:6px 6px 0 rgba(43,36,24,0.1);
   }
   .fact-row{
     display:flex;
@@ -318,22 +434,26 @@
   .fact-row:first-child{ padding-top:0; }
   .fact-row .k{ color:var(--ink-muted); }
   .fact-row .v{ font-weight:600; text-align:right; }
+  .fact-row a.v{ transition:color .2s ease; }
   .fact-row a.v:hover{ color:var(--coral); }
 
   .social-row{
-    display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;
+    display:flex; gap:12px; margin-top:22px; flex-wrap:wrap;
   }
   .social-pill{
     display:flex; align-items:center; gap:7px;
-    padding:8px 14px;
+    padding:8px 16px;
     border-radius:100px;
     background:var(--butter);
+    border:1.5px solid rgba(43,36,24,0.18);
+    box-shadow:3px 3px 0 rgba(43,36,24,0.12);
     font-size:0.82rem;
     font-weight:600;
     color:var(--ink);
-    transition:background .2s ease, color .2s ease, transform .2s ease;
+    transition:background .18s ease, color .18s ease, transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, border-color .18s ease;
   }
-  .social-pill:hover{ background:var(--coral); color:#fff; transform:translateY(-2px); }
+  .social-pill:hover{ background:var(--coral); border-color:var(--coral); color:#fff; transform:translate(-3px,-3px); box-shadow:6px 6px 0 rgba(43,36,24,0.18); }
+  .social-pill:active{ transform:translate(0,0); box-shadow:2px 2px 0 rgba(43,36,24,0.18); }
 
   /* ===== SKILLS ===== */
   .skills{ background:var(--butter); }
@@ -344,9 +464,10 @@
   }
   .skill-group{
     background:var(--paper);
-    border:1px solid rgba(43,36,24,0.09);
+    border:2px solid rgba(43,36,24,0.12);
     border-radius:var(--radius);
     padding:26px;
+    box-shadow:5px 5px 0 rgba(43,36,24,0.08);
   }
   .skill-group h3{
     font-size:0.72rem;
@@ -357,22 +478,23 @@
     margin-bottom:16px;
     font-weight:500;
   }
-  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:9px; }
   .chip{
-    padding:6px 12px;
+    padding:6px 13px;
     border-radius:8px;
     font-size:0.83rem;
     font-weight:500;
     background:var(--cream);
-    border:1px solid rgba(43,36,24,0.1);
+    border:1.5px solid rgba(43,36,24,0.16);
     color:var(--ink);
-    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+    box-shadow:2px 2px 0 rgba(43,36,24,0.1);
+    transition:background .18s ease, border-color .18s ease, transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, color .18s ease;
   }
-  .skill-group:nth-child(1) .chip:hover{ background:rgba(228,105,63,0.14); border-color:var(--coral); transform:translateY(-2px); }
-  .skill-group:nth-child(2) .chip:hover{ background:rgba(155,114,176,0.14); border-color:var(--plum); transform:translateY(-2px); }
-  .skill-group:nth-child(3) .chip:hover{ background:rgba(110,145,116,0.16); border-color:var(--sage); transform:translateY(-2px); }
-  .skill-group:nth-child(4) .chip:hover{ background:rgba(226,166,59,0.2); border-color:var(--mustard); transform:translateY(-2px); }
-  .skill-group:nth-child(5) .chip:hover{ background:rgba(228,105,63,0.14); border-color:var(--coral); transform:translateY(-2px); }
+  .skill-group:nth-child(1) .chip:hover{ background:rgba(228,105,63,0.14); border-color:var(--coral); color:var(--coral); transform:translate(-2px,-2px) rotate(-1deg); box-shadow:4px 4px 0 var(--coral); }
+  .skill-group:nth-child(2) .chip:hover{ background:rgba(155,114,176,0.14); border-color:var(--plum); color:var(--plum); transform:translate(-2px,-2px) rotate(1deg); box-shadow:4px 4px 0 var(--plum); }
+  .skill-group:nth-child(3) .chip:hover{ background:rgba(110,145,116,0.16); border-color:var(--sage); color:var(--sage); transform:translate(-2px,-2px) rotate(-1deg); box-shadow:4px 4px 0 var(--sage); }
+  .skill-group:nth-child(4) .chip:hover{ background:rgba(226,166,59,0.2); border-color:var(--mustard); color:#8A6A1E; transform:translate(-2px,-2px) rotate(1deg); box-shadow:4px 4px 0 var(--mustard); }
+  .skill-group:nth-child(5) .chip:hover{ background:rgba(228,105,63,0.14); border-color:var(--coral); color:var(--coral); transform:translate(-2px,-2px) rotate(-1deg); box-shadow:4px 4px 0 var(--coral); }
 
   /* ===== EXPERIENCE ===== */
   .experience{ background:var(--cream); }
@@ -380,11 +502,14 @@
   .timeline::before{
     content:'';
     position:absolute;
-    left:6px; top:6px; bottom:6px;
+    left:6px; top:6px;
+    height:0;
     width:2px;
     background:linear-gradient(180deg,var(--coral),var(--mustard),var(--sage));
     border-radius:2px;
+    transition:height 1.5s cubic-bezier(.16,.84,.44,1);
   }
+  .timeline.draw::before{ height:calc(100% - 12px); }
   .tl-item{
     position:relative;
     padding-bottom:52px;
@@ -398,7 +523,9 @@
     border-radius:50%;
     border:3px solid var(--cream);
     box-shadow:0 0 0 2px currentColor;
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
   }
+  .tl-item:hover .tl-dot{ transform:scale(1.35); box-shadow:0 0 0 2px currentColor, 0 0 0 6px currentColor; }
   .tl-item:nth-child(1) .tl-dot{ background:var(--coral); color:var(--coral); }
   .tl-item:nth-child(2) .tl-dot{ background:var(--plum); color:var(--plum); }
   .tl-item:nth-child(3) .tl-dot{ background:var(--sage); color:var(--sage); }
@@ -445,20 +572,30 @@
   .project-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(310px,1fr));
-    gap:24px;
+    gap:26px;
   }
   .project-card{
     background:var(--paper);
     border-radius:var(--radius);
     padding:30px;
-    border:1px solid rgba(43,36,24,0.08);
+    border:2px solid rgba(43,36,24,0.14);
+    box-shadow:6px 6px 0 rgba(43,36,24,0.1);
     display:flex;
     flex-direction:column;
     gap:16px;
     position:relative;
     overflow:hidden;
-    transition:transform .25s ease, box-shadow .25s ease;
+    transition:transform .28s cubic-bezier(.34,1.2,.64,1), box-shadow .28s ease, border-color .28s ease;
   }
+  .project-card .spotlight{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.6), transparent 70%);
+    opacity:0;
+    transition:opacity .35s ease;
+  }
+  .project-card:hover .spotlight{ opacity:1; }
   .project-card::before{
     content:'';
     position:absolute; top:0; left:0; right:0; height:4px;
@@ -466,7 +603,9 @@
   .project-card:nth-child(1)::before{ background:linear-gradient(90deg,var(--coral),var(--mustard)); }
   .project-card:nth-child(2)::before{ background:linear-gradient(90deg,var(--plum),var(--sage)); }
   .project-card:nth-child(3)::before{ background:linear-gradient(90deg,var(--sage),var(--mustard)); }
-  .project-card:hover{ transform:translateY(-6px); box-shadow:0 22px 40px -22px rgba(43,36,24,0.3); }
+  .project-card:nth-child(1):hover{ transform:translate(-5px,-7px); box-shadow:11px 13px 0 rgba(228,105,63,0.35); border-color:var(--coral); }
+  .project-card:nth-child(2):hover{ transform:translate(-5px,-7px); box-shadow:11px 13px 0 rgba(155,114,176,0.35); border-color:var(--plum); }
+  .project-card:nth-child(3):hover{ transform:translate(-5px,-7px); box-shadow:11px 13px 0 rgba(110,145,116,0.35); border-color:var(--sage); }
 
   .project-date{
     font-family:'JetBrains Mono',monospace;
@@ -484,7 +623,9 @@
     background:var(--cream);
     color:var(--ink-muted);
     border:1px solid rgba(43,36,24,0.09);
+    transition:border-color .2s ease, color .2s ease;
   }
+  .tag:hover{ border-color:var(--ink); color:var(--ink); }
 
   /* ===== EDUCATION / CERTS ===== */
   .edu{ background:var(--cream); }
@@ -495,9 +636,10 @@
   }
   .edu-card{
     background:var(--paper);
-    border:1px solid rgba(43,36,24,0.09);
+    border:2px solid rgba(43,36,24,0.13);
     border-radius:var(--radius);
     padding:28px;
+    box-shadow:5px 5px 0 rgba(43,36,24,0.08);
   }
   .edu-card h3{ font-size:1.05rem; margin-bottom:6px; color:var(--ink); }
   .edu-card .org{ color:var(--coral); font-weight:600; font-size:0.9rem; margin-bottom:4px; }
@@ -514,9 +656,10 @@
   }
   .interests-row .chip{
     background:var(--butter);
-    border:1px solid rgba(43,36,24,0.09);
+    border:1.5px solid rgba(43,36,24,0.14);
     color:var(--ink-muted);
   }
+  .interests-row .chip:hover{ background:var(--butter); border-color:var(--ink); color:var(--ink); transform:translate(-2px,-2px); box-shadow:3px 3px 0 rgba(43,36,24,0.2); }
 
   /* ===== CONTACT / FOOTER ===== */
   .contact{
@@ -562,16 +705,16 @@
     margin-bottom:56px;
   }
   .contact .btn-ghost{
-    border-color:rgba(43,36,24,0.2);
+    border-color:rgba(43,36,24,0.4);
     background:var(--paper);
   }
   .contact .social-row{ justify-content:center; }
   .contact .social-pill{
     background:var(--paper);
     color:var(--ink);
-    border:1px solid rgba(43,36,24,0.1);
+    border:1.5px solid rgba(43,36,24,0.16);
   }
-  .contact .social-pill:hover{ background:var(--sage); color:#fff; }
+  .contact .social-pill:hover{ background:var(--sage); border-color:var(--sage); color:#fff; }
 
   footer.bottom{
     border-top:1px solid rgba(43,36,24,0.12);
@@ -600,12 +743,17 @@
     .hero{ padding:72px 0 84px; }
     .hero-meta{ gap:22px; }
     .tl-head{ flex-direction:column; align-items:flex-start; gap:6px; }
+    .cursor-glow{ display:none; }
+  }
+  @media (hover:none){
+    .cursor-glow{ display:none; }
   }
 </style>
 </head>
 <body>
 
 <a href="#main" class="skip-link">Skip to main content</a>
+<div class="scroll-progress" id="scrollProgress"></div>
 
 <header class="nav">
   <div class="nav-inner">
@@ -620,7 +768,7 @@
     </nav>
     <div class="nav-cta">
       <a href="#contact" class="btn btn-ghost">Contact</a>
-      <a href="mailto:sumitsinghmax@gmail.com" class="btn btn-primary">Hire me</a>
+      <a href="mailto:sumitsinghmax@gmail.com" class="btn btn-primary btn-hire magnetic"><span class="live-dot" aria-hidden="true"></span>Hire me<span class="arrow" aria-hidden="true">→</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -633,17 +781,18 @@
   <!-- HERO -->
   <section class="hero" id="top">
     <canvas id="node-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
     <div class="hero-inner">
       <span class="hero-badge">Available for backend / GenAI roles</span>
-      <h1>Building <span class="grad">retrieval-grounded</span> systems, one embedding at a time.</h1>
-      <p class="hero-role">I'm <strong>Sumit Singh</strong>, a software engineer in Bangalore with 2.5+ years shipping production GenAI applications — RAG pipelines, LLM integrations, and the backend systems that carry them at scale.</p>
+      <h1>Building <span class="grad">production-ready</span> AI systems that scale.</h1>
+      <p class="hero-role">I'm <strong>Sumit Singh</strong>, a software engineer in Bangalore with 3+ years shipping production GenAI applications — RAG pipelines, LLM integrations, and the backend systems that carry them at scale.</p>
       <div class="hero-actions">
-        <a href="mailto:sumitsinghmax@gmail.com" class="btn btn-primary">Get in touch</a>
-        <a href="https://github.com/sumit-gith" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
-        <a href="https://linkedin.com/in/sumitsingh01" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+        <a href="mailto:sumitsinghmax@gmail.com" class="btn btn-primary magnetic">Get in touch</a>
+        <a href="https://github.com/sumit-gith" target="_blank" rel="noopener" class="btn btn-ghost magnetic">GitHub ↗</a>
+        <a href="https://linkedin.com/in/sumitsingh01" target="_blank" rel="noopener" class="btn btn-ghost magnetic">LinkedIn ↗</a>
       </div>
       <div class="hero-meta">
-        <div><span class="label">Currently</span><span class="val">AI/ML Associate @ Accenture</span></div>
+        <div><span class="label">Currently</span><span class="val">AI/ML Analyst @ Accenture</span></div>
         <div><span class="label">Based in</span><span class="val">Bangalore, India</span></div>
         <div><span class="label">Focus</span><span class="val">Python · RAG · LangChain · FastAPI</span></div>
       </div>
@@ -656,17 +805,17 @@
       <div class="about-grid">
         <div class="reveal">
           <div class="eyebrow">About</div>
-          <h2 class="section-title">From embedded C to embedding spaces.</h2>
+          <h2 class="section-title">Backend roots, GenAI focus.</h2>
           <div class="about-text" style="margin-top:26px;">
-            <p>I'm a <strong>Software Engineer</strong> currently working as an <strong>AI/ML Computational Science Associate at Accenture</strong>, where I build production-grade GenAI systems using Azure OpenAI, the OpenAI API, and Anthropic Claude.</p>
+            <p>I'm a <strong>Software Engineer</strong> currently working as an <strong>AI/ML Computational Science Analyst at Accenture</strong>, where I build production-grade GenAI systems using Azure OpenAI, the OpenAI API, and Anthropic Claude.</p>
             <p>My day-to-day sits at the intersection of <strong>backend engineering and applied GenAI</strong> — designing RAG pipelines over Pinecone and ChromaDB, writing prompt strategies that hold up under real usage, and wiring it all into FastAPI services that stay fast under load.</p>
-            <p>Before this, I worked on identity systems in Java and SQL, and started out building an embedded C project for smart lift signaling — so I've spent time on both ends of the stack, from microcontrollers to vector databases.</p>
+            <p>Before this, I worked on identity systems in Java and SQL, and started out building a smart lift IoT project in C — so I've spent time on both ends of the stack, from hardware-level logic to production GenAI.</p>
           </div>
         </div>
         <div class="reveal">
           <div class="fact-card">
             <div class="fact-row"><span class="k">Location</span><span class="v">Bangalore, India</span></div>
-            <div class="fact-row"><span class="k">Experience</span><span class="v">2.5+ years</span></div>
+            <div class="fact-row"><span class="k">Experience</span><span class="v">3+ years</span></div>
             <div class="fact-row"><span class="k">Email</span><a class="v" href="mailto:sumitsinghmax@gmail.com">sumitsinghmax@gmail.com</a></div>
             <div class="fact-row"><span class="k">Phone</span><span class="v">+91 82382 30067</span></div>
             <div class="fact-row"><span class="k">Languages spoken</span><span class="v">English, Hindi</span></div>
@@ -731,14 +880,15 @@
         <div class="eyebrow">Experience</div>
         <h2 class="section-title">Where the work happened.</h2>
       </div>
-      <div class="timeline reveal">
+      <div class="timeline reveal" id="timeline">
         <div class="tl-item">
           <span class="tl-dot"></span>
           <div class="tl-head">
-            <h3>Associate Software Engineer — AI/ML Computational Science Associate</h3>
-            <span class="tl-date">Apr 2024 – Present</span>
+            <h3>Software Engineer — AI/ML Computational Science Analyst</h3>
+            <span class="tl-date">Dec 2026 – Present</span>
           </div>
-          <div class="tl-company">Accenture · Bangalore</div>
+          <div class="tl-company">Accenture · Bangalore · since Apr 2024</div>
+          <div class="mono" style="display:inline-block;margin:-6px 0 14px;padding:4px 10px;border-radius:6px;font-size:0.74rem;background:rgba(110,145,116,0.16);color:#4c6b50;border:1px solid rgba(110,145,116,0.4);">↑ Promoted Dec 2026 · previously Associate Software Engineer, AI/ML Computational Science Associate (Apr 2024 – Dec 2026)</div>
           <ul>
             <li>Architected an AI-powered conversational system using Python, LangChain, and LLMs, cutting manual query resolution time by ~40%.</li>
             <li>Integrated Azure OpenAI and Anthropic Claude APIs with FastAPI backend services, improving response accuracy by 35%.</li>
@@ -783,6 +933,7 @@
       </div>
       <div class="project-grid reveal">
         <div class="project-card">
+          <span class="spotlight"></span>
           <span class="project-date">Nov 2024 – Aug 2025</span>
           <h3>Scalable LLM Integration for Real-Time Response Generation</h3>
           <p>A production-grade GenAI app using Azure OpenAI and Anthropic Claude for context-aware, real-time responses on a fault-tolerant, scalable architecture.</p>
@@ -791,6 +942,7 @@
           </div>
         </div>
         <div class="project-card">
+          <span class="spotlight"></span>
           <span class="project-date">Jul 2025 – Dec 2025</span>
           <h3>LLM-Powered Code Restructuring Assistant</h3>
           <p>A GenAI system that generates and restructures code through advanced prompt engineering, with LLM APIs wired into a FastAPI backend for real-time code modification at scale.</p>
@@ -799,6 +951,7 @@
           </div>
         </div>
         <div class="project-card">
+          <span class="spotlight"></span>
           <span class="project-date">Sep 2021 – May 2022</span>
           <h3>Smart Lift System</h3>
           <p>A smart lift system that cut passenger waiting time via real-time floor signaling and occupancy management logic written in C.</p>
@@ -846,8 +999,8 @@
       <h2>Let's build something worth deploying.</h2>
       <p class="lede">Open to backend and GenAI engineering roles in Bangalore and remote. Reach out by email or connect on any of the platforms below.</p>
       <div class="contact-actions">
-        <a href="mailto:sumitsinghmax@gmail.com" class="btn btn-primary">sumitsinghmax@gmail.com</a>
-        <a href="tel:+918238230067" class="btn btn-ghost">+91 82382 30067</a>
+        <a href="mailto:sumitsinghmax@gmail.com" class="btn btn-primary magnetic">sumitsinghmax@gmail.com</a>
+        <a href="tel:+918238230067" class="btn btn-ghost magnetic">+91 82382 30067</a>
       </div>
       <div class="social-row">
         <a class="social-pill" href="https://github.com/sumit-gith" target="_blank" rel="noopener">GitHub</a>
@@ -865,15 +1018,18 @@
 </main>
 
 <script>
-  // Year
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Mobile menu toggle
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover)').matches;
+
+  /* Mobile menu */
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.querySelector('nav.links');
   menuToggle.addEventListener('click', () => {
     const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
     menuToggle.setAttribute('aria-expanded', String(!expanded));
+    menuToggle.classList.toggle('open', !expanded);
     if(!expanded){
       navLinks.style.display = 'flex';
       navLinks.style.position = 'absolute';
@@ -892,10 +1048,10 @@
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     navLinks.style.display = '';
     menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.classList.remove('open');
   }));
 
-  // Scroll reveal
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Scroll reveal */
   const revealEls = document.querySelectorAll('.reveal');
   if(reduceMotion){
     revealEls.forEach(el => el.classList.add('in-view'));
@@ -911,10 +1067,90 @@
     revealEls.forEach(el => io.observe(el));
   }
 
-  // Embedding-space canvas — a nod to Sumit's RAG / vector-DB work
+  /* Timeline draw-in */
+  const timelineEl = document.getElementById('timeline');
+  const tlObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        timelineEl.classList.add('draw');
+        tlObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  tlObserver.observe(timelineEl);
+
+  /* Scroll progress bar */
+  const progressBar = document.getElementById('scrollProgress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progressBar.style.width = scrolled + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  /* Nav scrollspy */
+  const spySections = document.querySelectorAll('main section[id]');
+  const spyLinks = document.querySelectorAll('nav.links a');
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        spyLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector(`nav.links a[href="#${entry.target.id}"]`);
+        if(link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+  spySections.forEach(s => spyObserver.observe(s));
+
+  /* Project card spotlight (mouse-tracked glow) */
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* Magnetic buttons */
+  if(canHover && !reduceMotion){
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width/2;
+        const y = e.clientY - r.top - r.height/2;
+        btn.style.transform = `translate(${x*0.22}px, ${y*0.3}px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+  }
+
+  /* Hero cursor glow, lerped */
+  const hero = document.querySelector('.hero');
+  const glow = document.getElementById('cursorGlow');
+  if(canHover && !reduceMotion){
+    let gx = 0, gy = 0, tx = 0, ty = 0, active = false;
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+      if(!active){ gx = tx; gy = ty; }
+      glow.style.opacity = '1';
+      active = true;
+    });
+    hero.addEventListener('mouseleave', () => { glow.style.opacity = '0'; active = false; });
+    (function loop(){
+      gx += (tx - gx) * 0.14;
+      gy += (ty - gy) * 0.14;
+      glow.style.left = gx + 'px';
+      glow.style.top = gy + 'px';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* Embedding-space canvas — a nod to Sumit's RAG / vector-DB work */
   const canvas = document.getElementById('node-canvas');
   const ctx = canvas.getContext('2d');
-  const hero = document.querySelector('.hero');
   let particles = [];
   const colors = ['#E4693F', '#E2A63B', '#6E9174', '#9B72B0'];
   let W, H;
